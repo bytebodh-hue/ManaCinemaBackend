@@ -1,0 +1,15 @@
+.env
+google_client_secret.json
+client_secret_*.json
+db.sqlite3
+__pycache__/
+*.pyc
+.venv/
+venv/
+staticfiles/
+media/
+*firebase-adminsdk*.json
+firebase_service_account.json
+.cache/
+Claude outputs/
+.DS_Store

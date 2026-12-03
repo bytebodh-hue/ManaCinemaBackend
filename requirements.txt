@@ -1,0 +1,13 @@
+Django>=5.2.8,<5.3  # 5.2 LTS: supports MySQL 8.0 (Django 6.x needs MySQL 8.4+)
+djangorestframework>=3.16
+django-cors-headers>=4.4
+python-dotenv>=1.0
+requests>=2.32
+google-auth>=2.30
+PyMySQL>=1.1
+cryptography>=42
+django-storages[s3]>=1.14.4
+boto3>=1.35
+Pillow>=11.0
+firebase-admin>=6.5
+gunicorn>=23.0

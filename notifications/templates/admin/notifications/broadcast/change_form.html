@@ -1,0 +1,11 @@
+{% extends "admin/change_form.html" %}
+{% block submit_buttons_bottom %}
+  {% if not original or original.status == "draft" %}
+  <div class="submit-row" style="justify-content:flex-start;gap:10px">
+    <input type="submit" value="Save and send test" name="_send_test" title="Sends only to the token in “Test first”">
+    <input type="submit" value="Save and send to players" name="_send_now" class="default"
+           onclick="return confirm('Send this notification to the chosen players now? This can’t be undone.')">
+  </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

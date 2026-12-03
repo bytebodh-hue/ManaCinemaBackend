@@ -1,0 +1,32 @@
+# systemd service for the Mana Cinema API (gunicorn).
+# Install: sudo cp deploy/mana-cinema.service /etc/systemd/system/ && sudo systemctl enable --now mana-cinema
+[Unit]
+Description=Mana Cinema API (Django + gunicorn)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=manacinema
+Group=www-data
+WorkingDirectory=/opt/mana-cinema/backend
+# nginx (www-data) connects through this socket
+RuntimeDirectory=mana-cinema
+RuntimeDirectoryMode=0750
+ExecStart=/opt/mana-cinema/backend/.venv/bin/gunicorn manaBcinemaBackend.wsgi:application \
+    --workers 3 \
+    --timeout 60 \
+    --bind unix:/run/mana-cinema/gunicorn.sock \
+    --umask 007 \
+    --access-logfile - \
+    --error-logfile -
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
