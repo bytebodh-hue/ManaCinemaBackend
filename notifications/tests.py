@@ -123,13 +123,13 @@ class PushTests(TestCase):
                 challenge_services.keep_current()  # second call: nothing new to announce
         live = Notification.objects.filter(kind="challenge")
         self.assertEqual(live.count(), 2)  # one per player, once
-        self.assertIn("before 12:00 PM IST", live.first().body)
+        self.assertIn("before 11:59 PM IST", live.first().body)
         # Ravi plays and wins
         from challenges.models import DailyChallenge
 
         ch = DailyChallenge.objects.get(date=day, slot=1)
         ch.entries.create(user=self.ravi, score=7, time_ms=9000, current_index=10, question_ids=[1], served_at=ch.starts_at, finished_at=ch.starts_at + timedelta(minutes=2))
-        with mock.patch("django.utils.timezone.now", return_value=datetime(2026, 12, 3, 12, 1, tzinfo=ist)):
+        with mock.patch("django.utils.timezone.now", return_value=datetime(2026, 12, 3, 23, 59, 30, tzinfo=ist)):
             with self.captureOnCommitCallbacks(execute=True):
                 challenge_services.award_due()
         prize = Notification.objects.get(user=self.ravi, kind="prize")

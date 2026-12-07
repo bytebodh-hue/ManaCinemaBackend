@@ -249,3 +249,78 @@ class RankingAndRandomTests(ChallengeTestBase):
         for _ in range(10):
             ids, _ = services.draw_for_player(10)
             self.assertTrue(all(q.level <= 12 for q in Question.objects.filter(pk__in=ids)))
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"], DAILY_CHALLENGE_START="00:00", DAILY_CHALLENGE_END="23:59")
+class PrizeDistributionTests(ChallengeTestBase):
+    def bonus(self, user):
+        return sum(CoinTransaction.objects.filter(user=user, kind="bonus").values_list("amount", flat=True))
+
+    def test_runs_all_day_and_pays_nothing_until_it_ends(self):
+        with Clock(at(DAY, 0, 0, 1)) as clock:
+            services.ensure_day(DAY)
+            ch = DailyChallenge.objects.get(slot=1)
+            self.assertEqual(
+                (timezone.localtime(ch.starts_at, IST).strftime("%H:%M"), timezone.localtime(ch.ends_at, IST).strftime("%H:%M")),
+                ("00:00", "23:59"),
+            )
+            clock.when = at(DAY, 20)
+            self.play(self.api(self.players[0]), ch.pk, clock, correct=10)
+            clock.when = at(DAY, 23, 58)
+            data = self.api(self.players[1]).get(f"/api/challenges/{ch.pk}/results/").data
+            self.assertFalse(data["final"])  # leaderboard only
+            self.assertEqual(data["entries"][0]["name"], "P0")
+            self.assertEqual(self.bonus(self.players[0]), 0)
+            # automatic payout at 11:59 PM
+            clock.when = at(DAY, 23, 59, 1)
+            services.award_due()
+        self.assertEqual(self.bonus(self.players[0]), 200)
+
+    def test_admin_distribute_closes_early_pays_once_and_blocks_more_play(self):
+        admin_user = User.objects.create_superuser("admin", "a@x.com", "pw")
+        self.client.force_login(admin_user)
+        with Clock(at(DAY, 10)) as clock:
+            services.ensure_day(DAY)
+            ch = DailyChallenge.objects.get(slot=1)
+            self.play(self.api(self.players[0]), ch.pk, clock, correct=9)
+            # P1 is midway through when the admin distributes
+            c1 = self.api(self.players[1])
+            q = c1.post(f"/api/challenges/{ch.pk}/start/").data["question"]
+            clock.tick(seconds=2)
+            r = self.client.post(
+                "/admin/challenges/dailychallenge/", {"action": "distribute_prizes", "_selected_action": [ch.pk]}
+            )
+            self.assertEqual(r.status_code, 302)
+            ch.refresh_from_db()
+            self.assertIsNotNone(ch.prizes_awarded_at)
+            self.assertEqual(ch.ends_at, clock.when)  # closed at the moment of distribution
+            self.assertEqual(self.bonus(self.players[0]), 200)
+            # P1's late answer and new players are refused; nothing changes after payout
+            late = c1.post(f"/api/challenges/{ch.pk}/answer/", {"question_id": q["id"], "option": 0}, format="json")
+            self.assertEqual(late.status_code, 400)
+            self.assertEqual(self.api(self.players[2]).post(f"/api/challenges/{ch.pk}/start/").status_code, 400)
+            # second click / the 11:59 PM run don't pay again
+            self.assertEqual(services.distribute_now(ch), "already paid")
+            clock.when = at(DAY, 23, 59, 30)
+            services.award_due()
+        self.assertEqual(self.bonus(self.players[0]), 200)
+        self.assertTrue(self.api(self.players[0]).get(f"/api/challenges/{ch.pk}/results/").data["final"])
+
+    def test_change_page_button_and_upcoming_is_left_alone(self):
+        admin_user = User.objects.create_superuser("admin", "a@x.com", "pw")
+        self.client.force_login(admin_user)
+        with Clock(at(DAY, 9)) as clock:
+            services.ensure_day(DAY)
+            ch = DailyChallenge.objects.get(slot=2)
+            self.play(self.api(self.players[3]), ch.pk, clock, correct=5)
+            page = self.client.get(f"/admin/challenges/dailychallenge/{ch.pk}/change/")
+            self.assertContains(page, "Distribute prizes now")
+            self.assertContains(self.client.get("/admin/challenges/dailychallenge/"), "Live (leaderboard only)")
+            self.assertEqual(services.distribute_now(ch), "paid")
+            page = self.client.get(f"/admin/challenges/dailychallenge/{ch.pk}/change/")
+            self.assertNotContains(page, 'name="_distribute_prizes"')
+            # tomorrow's challenge hasn't started: can't distribute
+            services.ensure_day(DAY + timedelta(days=1))
+            tomorrow = DailyChallenge.objects.get(date=DAY + timedelta(days=1), slot=1)
+            self.assertEqual(services.distribute_now(tomorrow), "not started yet")
+        self.assertEqual(self.bonus(self.players[3]), 200)

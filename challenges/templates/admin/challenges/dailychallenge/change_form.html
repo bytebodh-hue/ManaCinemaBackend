@@ -1,0 +1,10 @@
+{% extends "admin/change_form.html" %}
+{% block submit_buttons_bottom %}
+  {% if original and not original.prizes_awarded_at %}
+  <div class="submit-row" style="justify-content:flex-start">
+    <input type="submit" name="_distribute_prizes" value="Distribute prizes now"
+           onclick="return confirm('Close this challenge now and pay the top 3? Players can no longer play it and this can’t be undone.')">
+  </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

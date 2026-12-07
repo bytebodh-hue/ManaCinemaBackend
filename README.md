@@ -78,22 +78,25 @@ can load images. The API returns each unlocked level's `image` URL (or `null`).
 ## Daily challenges
 
 Two challenges are created every day from the two **Challenge templates**: they open at
-00:00 IST and close at 12:00 IST (`DAILY_CHALLENGE_START` / `DAILY_CHALLENGE_END` in
-`.env`). Every player gets their **own** 10 questions, drawn at random from all active
-**level questions** (Quiz → Questions) when they start, in their own order and with the
-four answers shuffled. So a second account can't be fed "Q3 is option C", and one
-player's two challenges on the same day don't repeat a question. Add levels and they're
-used by challenges too. Players get one attempt; questions are served one at a time
-and timed on the server (15 s each). Ranking: most correct answers first; equal scores go
-to the player with less total time. Every challenge has its own board in the app's
-Leaderboard tab (`GET /api/challenges/history/` lists them).
-When a challenge closes, 1st / 2nd / 3rd get 200 / 150 / 100 coins automatically.
+**12:00 AM IST** and close at **11:59 PM IST** (`DAILY_CHALLENGE_START` / `DAILY_CHALLENGE_END`).
+Every player gets their **own** 10 questions, drawn at random from all active level
+questions, in their own order and with the four answers shuffled; one player's two
+challenges on the same day don't repeat a question. One attempt per player; each question
+is timed on the server (15 s). Ranking: most correct answers, then less total time.
 
-- Edit a template to change future days (title, icon, question count, timer, prizes). Edit a **Daily challenge** to change one day: title, start/end
-  time, prizes and questions per player. Times in the admin are IST.
-- Creation and prize payment happen on demand when the app or the admin loads challenges.
-  As a safety net, also run `python manage.py daily_challenges` from cron every 5 minutes.
-- To retire a level, untick "is active": it stops appearing in levels and new draws.
+**Prizes (1st / 2nd / 3rd: 200 / 150 / 100 coins)**
+
+- While a challenge runs, nothing is paid: players only see its live leaderboard.
+- **Distribute prizes now** (button on a Daily challenge, or the list action) closes that
+  challenge immediately: no more plays or answers, the standings at that moment are final,
+  and the top 3 are paid.
+- If the admin doesn't, prizes are paid **automatically at 11:59 PM IST**.
+- Prizes are paid once; winners get a push notification.
+
+The cron job (`deploy/mana-cinema.cron`, every minute) creates the day's challenges just
+after midnight and pays them at 11:59 PM; the API also does both on demand. Edit a
+template to change future days, or a Daily challenge to change one day (title, times,
+prizes, questions per player). Admin times are IST.
 
 ## Redemptions and gift cards
 

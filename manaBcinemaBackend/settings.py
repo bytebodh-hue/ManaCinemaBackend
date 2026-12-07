@@ -283,7 +283,7 @@ PUSH_ANNOUNCE_CHALLENGES = env_bool("PUSH_ANNOUNCE_CHALLENGES", True)
 # Daily challenges open and close at these IST times every day (24h "HH:MM").
 # If the end is not after the start, it is taken as the next day.
 DAILY_CHALLENGE_START = env("DAILY_CHALLENGE_START", "00:00")
-DAILY_CHALLENGE_END = env("DAILY_CHALLENGE_END", "12:00")
+DAILY_CHALLENGE_END = env("DAILY_CHALLENGE_END", "23:59")
 PASSWORD_RESET_CODE_MINUTES = 15
 # Key for data stored encrypted/hashed in the database (gift card numbers + PINs, device
 # IDs). It must be IDENTICAL everywhere the database is used (your Mac and the server)

@@ -133,6 +133,22 @@ def announce(created):
     )
 
 
+def distribute_now(challenge):
+    """Admin's "Distribute prizes": close a live challenge right now and pay the top 3.
+    Returns a short result message. Upcoming or already-paid challenges are left alone."""
+    with transaction.atomic():
+        ch = DailyChallenge.objects.select_for_update().get(pk=challenge.pk)
+        if ch.prizes_awarded_at:
+            return "already paid"
+        now = timezone.now()
+        if ch.status(now) == "upcoming":
+            return "not started yet"
+        if now < ch.ends_at:
+            ch.ends_at = now  # stop play: the standings at this moment are final
+            ch.save(update_fields=["ends_at"])
+    return "paid" if award_prizes(ch) else "not paid"
+
+
 def award_due():
     due = DailyChallenge.objects.filter(prizes_awarded_at__isnull=True, ends_at__lte=timezone.now())
     return sum(award_prizes(ch) for ch in due)
@@ -262,6 +278,9 @@ def answer(request, challenge, user, question_id, option):
             raise PlayError("Start the challenge first.")
         if entry.finished_at:
             raise PlayError("You've already finished this challenge.")
+        challenge.refresh_from_db(fields=["ends_at", "prizes_awarded_at"])
+        if challenge.prizes_awarded_at:
+            raise PlayError("This challenge has ended and the prizes have been given out.")
         if challenge.status(now) == "ended" and now > challenge.ends_at + _limit(entry):
             raise PlayError("This challenge has ended.")
         questions = entry_questions(entry)

@@ -1,5 +1,6 @@
 # Daily challenges: create the day's challenges (+ "challenges are live" push) and pay
-# prizes for finished ones. Every 5 minutes, so it works whatever the server's time zone.
+# prizes for finished ones (at 11:59 PM IST unless the admin distributed them earlier).
+# Every minute, so it works whatever the server's time zone.
 # Install: sudo cp deploy/mana-cinema.cron /etc/cron.d/mana-cinema
 SHELL=/bin/bash
-*/5 * * * * manacinema cd /opt/mana-cinema/backend && .venv/bin/python manage.py daily_challenges 2>&1 | logger -t mana-cinema-cron
+* * * * * manacinema cd /opt/mana-cinema/backend && .venv/bin/python manage.py daily_challenges 2>&1 | logger -t mana-cinema-cron

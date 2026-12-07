@@ -44,14 +44,18 @@ class DailyChallengeAdmin(admin.ModelAdmin):
     search_fields = ("title",)
     inlines = (EntryInline,)
     readonly_fields = ("prizes_awarded_at",)
-    actions = ("pay_prizes_now", "create_todays_challenges")
+    actions = ("distribute_prizes", "create_todays_challenges")
+    change_form_template = "admin/challenges/dailychallenge/change_form.html"
     fieldsets = (
         (None, {"fields": ("date", "slot", "title", "description", "icon", "tint", "is_active")}),
         ("Timing", {"fields": ("starts_at", "ends_at", "seconds_per_question"), "description": IST_NOTE}),
         ("Questions", {"fields": ("question_count",),
                        "description": "Every player gets their own random questions from the active levels, "
                                       "in their own order with shuffled answers, so extra accounts can't be fed the answers."}),
-        ("Prizes (coins)", {"fields": ("prize_first", "prize_second", "prize_third", "prizes_awarded_at")}),
+        ("Prizes (coins)", {"fields": ("prize_first", "prize_second", "prize_third", "prizes_awarded_at"),
+                            "description": "Nothing is paid while the challenge runs: players only see the leaderboard. "
+                                           "Use “Distribute prizes now” to close it early and pay the top 3; otherwise "
+                                           "prizes are paid automatically when it ends (11:59 PM IST)."}),
     )
 
     def get_queryset(self, request):
@@ -61,7 +65,9 @@ class DailyChallengeAdmin(admin.ModelAdmin):
 
     @admin.display(description="Status")
     def state(self, obj):
-        return {"upcoming": "Upcoming", "live": "Live", "ended": "Ended"}[obj.status()]
+        if obj.prizes_awarded_at:
+            return "Prizes paid"
+        return {"upcoming": "Upcoming", "live": "Live (leaderboard only)", "ended": "Ended, paying shortly"}[obj.status()]
 
     @admin.display(description="Questions each")
     def question_total(self, obj):
@@ -75,15 +81,31 @@ class DailyChallengeAdmin(admin.ModelAdmin):
     def prizes_paid(self, obj):
         return bool(obj.prizes_awarded_at)
 
-    @admin.action(description="Pay prizes now (ended challenges only)")
-    def pay_prizes_now(self, request, queryset):
-        paid = sum(services.award_prizes(ch) for ch in queryset)
-        self.message_user(request, f"Paid prizes for {paid} challenge(s). Live or already paid ones were skipped.", messages.INFO)
+    @admin.action(description="Distribute prizes now (closes the challenge and pays the top 3)")
+    def distribute_prizes(self, request, queryset):
+        results = {ch.title + f" ({ch.date:%d %b})": services.distribute_now(ch) for ch in queryset}
+        paid = [k for k, v in results.items() if v == "paid"]
+        skipped = [f"{k}: {v}" for k, v in results.items() if v != "paid"]
+        if paid:
+            self.message_user(request, "Prizes distributed for " + ", ".join(paid) + ".", messages.SUCCESS)
+        if skipped:
+            self.message_user(request, "Skipped " + "; ".join(skipped) + ".", messages.WARNING)
 
     @admin.action(description="Create today's challenges if missing")
     def create_todays_challenges(self, request, queryset):
         made = services.ensure_day()
         self.message_user(request, f"Created {len(made)} challenge(s) for {services.today_ist():%d %b %Y}.", messages.INFO)
+
+    def response_change(self, request, obj):
+        if "_distribute_prizes" in request.POST:
+            result = services.distribute_now(obj)
+            level = messages.SUCCESS if result == "paid" else messages.WARNING
+            text = {"paid": "Challenge closed and prizes distributed to the top 3."}.get(result, f"Not distributed: {result}.")
+            self.message_user(request, text, level)
+            from django.http import HttpResponseRedirect
+
+            return HttpResponseRedirect(request.path)
+        return super().response_change(request, obj)
 
     def get_readonly_fields(self, request, obj=None):
         ro = list(super().get_readonly_fields(request, obj))
