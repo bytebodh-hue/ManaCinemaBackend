@@ -1,0 +1,1102 @@
+[
+ {
+  "movie": "Dookudu",
+  "question": "Who directed Dookudu (2011)?",
+  "options": [
+   "Trivikram Srinivas",
+   "Srinu Vaitla",
+   "Koratala Siva",
+   "Puri Jagannadh"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Dookudu",
+  "question": "What is Mahesh Babu's character name in Dookudu?",
+  "options": [
+   "Siddharth",
+   "Harsha",
+   "Ajay Kumar",
+   "Surya"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Dookudu",
+  "question": "Who composed the music for Dookudu?",
+  "options": [
+   "M. M. Keeravani",
+   "Thaman S",
+   "Devi Sri Prasad",
+   "Mani Sharma"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Businessman",
+  "question": "What is Mahesh Babu's character name in Businessman (2012)?",
+  "options": [
+   "Surya",
+   "Rishi",
+   "Ajay",
+   "Gautham"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Businessman",
+  "question": "Which actress plays the lead opposite Mahesh Babu in Businessman?",
+  "options": [
+   "Tamannaah",
+   "Shruti Haasan",
+   "Samantha",
+   "Kajal Aggarwal"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Mahesh Khaleja",
+  "question": "Which actress stars opposite Mahesh Babu in Khaleja (2010)?",
+  "options": [
+   "Kajal Aggarwal",
+   "Trisha",
+   "Anushka Shetty",
+   "Ileana D'Cruz"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Seethamma Vakitlo Sirimalle Chettu",
+  "question": "Which star plays Mahesh Babu's elder brother in Seethamma Vakitlo Sirimalle Chettu?",
+  "options": [
+   "Srikanth",
+   "Nagarjuna",
+   "Jagapathi Babu",
+   "Venkatesh"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Seethamma Vakitlo Sirimalle Chettu",
+  "question": "Who directed Seethamma Vakitlo Sirimalle Chettu (2013)?",
+  "options": [
+   "Sekhar Kammula",
+   "Vamshi Paidipally",
+   "Srinu Vaitla",
+   "Srikanth Addala"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "1: Nenokkadine",
+  "question": "What is Mahesh Babu's profession in 1: Nenokkadine (2014)?",
+  "options": [
+   "Police officer",
+   "Doctor",
+   "Pilot",
+   "Rock star"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Srimanthudu",
+  "question": "Who directed Srimanthudu (2015)?",
+  "options": [
+   "Anil Ravipudi",
+   "Koratala Siva",
+   "Sukumar",
+   "Trivikram Srinivas"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Srimanthudu",
+  "question": "What does Harsha do for his father's native village in Srimanthudu?",
+  "options": [
+   "Adopts the village",
+   "Becomes its MLA",
+   "Builds a dam",
+   "Buys all its land"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Srimanthudu",
+  "question": "Who composed the music for Srimanthudu?",
+  "options": [
+   "Devi Sri Prasad",
+   "Anirudh Ravichander",
+   "Thaman S",
+   "Mickey J. Meyer"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Bharat Ane Nenu",
+  "question": "Which post does Mahesh Babu's Bharat hold in Bharat Ane Nenu (2018)?",
+  "options": [
+   "Police Commissioner",
+   "Prime Minister",
+   "Chief Minister",
+   "Collector"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Bharat Ane Nenu",
+  "question": "Which actress plays the lead in Bharat Ane Nenu?",
+  "options": [
+   "Rashmika Mandanna",
+   "Pooja Hegde",
+   "Rakul Preet Singh",
+   "Kiara Advani"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Maharshi",
+  "question": "Who directed Maharshi (2019)?",
+  "options": [
+   "Parasuram",
+   "Sukumar",
+   "Vamshi Paidipally",
+   "Koratala Siva"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Maharshi",
+  "question": "Which actress stars opposite Mahesh Babu in Maharshi?",
+  "options": [
+   "Kiara Advani",
+   "Pooja Hegde",
+   "Keerthy Suresh",
+   "Rashmika Mandanna"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Sarileru Neekevvaru",
+  "question": "What is Mahesh Babu's profession in Sarileru Neekevvaru (2020)?",
+  "options": [
+   "Navy officer",
+   "Army major",
+   "IPS officer",
+   "Journalist"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Sarileru Neekevvaru",
+  "question": "Which actress plays the lead in Sarileru Neekevvaru?",
+  "options": [
+   "Pooja Hegde",
+   "Sreeleela",
+   "Keerthy Suresh",
+   "Rashmika Mandanna"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Sarkaru Vaari Paata",
+  "question": "Who directed Sarkaru Vaari Paata (2022)?",
+  "options": [
+   "Parasuram",
+   "Anil Ravipudi",
+   "Vamshi Paidipally",
+   "Koratala Siva"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Guntur Kaaram",
+  "question": "Which actress plays the lead opposite Mahesh Babu in Guntur Kaaram (2024)?",
+  "options": [
+   "Meenakshi Chaudhary",
+   "Pooja Hegde",
+   "Sreeleela",
+   "Krithi Shetty"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Darling",
+  "question": "Which actress plays the lead opposite Prabhas in Darling (2010)?",
+  "options": [
+   "Taapsee Pannu",
+   "Kajal Aggarwal",
+   "Anushka Shetty",
+   "Tamannaah"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Mr. Perfect",
+  "question": "Who directed Mr. Perfect (2011)?",
+  "options": [
+   "Koratala Siva",
+   "Radha Krishna Kumar",
+   "Dasaradh",
+   "A. Karunakaran"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Mirchi",
+  "question": "Mirchi (2013) was the directorial debut of which filmmaker?",
+  "options": [
+   "Anil Ravipudi",
+   "Vamshi Paidipally",
+   "Sujeeth",
+   "Koratala Siva"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Mirchi",
+  "question": "Who composed the music for Mirchi?",
+  "options": [
+   "Devi Sri Prasad",
+   "M. M. Keeravani",
+   "Thaman S",
+   "Mani Sharma"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Saaho",
+  "question": "Which actress plays the lead opposite Prabhas in Saaho (2019)?",
+  "options": [
+   "Shraddha Kapoor",
+   "Disha Patani",
+   "Pooja Hegde",
+   "Kriti Sanon"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Saaho",
+  "question": "Who directed Saaho?",
+  "options": [
+   "Prashanth Neel",
+   "Radha Krishna Kumar",
+   "Om Raut",
+   "Sujeeth"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Radhe Shyam",
+  "question": "What is Prabhas's profession in Radhe Shyam (2022)?",
+  "options": [
+   "Magician",
+   "Pilot",
+   "Doctor",
+   "Palmist"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Adipurush",
+  "question": "Who directed Adipurush (2023)?",
+  "options": [
+   "Sujeeth",
+   "Om Raut",
+   "Prashanth Neel",
+   "Nag Ashwin"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Salaar: Part 1 – Ceasefire",
+  "question": "Who plays Varadha, Deva's best friend, in Salaar: Part 1 (2023)?",
+  "options": [
+   "Prithviraj Sukumaran",
+   "Fahadh Faasil",
+   "Jagapathi Babu",
+   "Bobby Simha"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Salaar: Part 1 – Ceasefire",
+  "question": "Who directed Salaar: Part 1 – Ceasefire?",
+  "options": [
+   "Prashanth Neel",
+   "Om Raut",
+   "Sujeeth",
+   "Nag Ashwin"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Kalki 2898 AD",
+  "question": "Who plays Ashwatthama in Kalki 2898 AD (2024)?",
+  "options": [
+   "Amitabh Bachchan",
+   "Rajinikanth",
+   "Kamal Haasan",
+   "Mohanlal"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Kalki 2898 AD",
+  "question": "What is Prabhas's character name in Kalki 2898 AD?",
+  "options": [
+   "Vikramaditya",
+   "Raghava",
+   "Deva",
+   "Bhairava"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Baahubali 2: The Conclusion",
+  "question": "Who plays Devasena in Baahubali 2 (2017)?",
+  "options": [
+   "Ramya Krishnan",
+   "Tamannaah",
+   "Kajal Aggarwal",
+   "Anushka Shetty"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Vedam",
+  "question": "Who directed Vedam (2010)?",
+  "options": [
+   "Puri Jagannadh",
+   "Sukumar",
+   "Krish",
+   "Gunasekhar"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Julayi",
+  "question": "Who directed Julayi (2012)?",
+  "options": [
+   "Boyapati Srinu",
+   "Surender Reddy",
+   "Trivikram Srinivas",
+   "Harish Shankar"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Julayi",
+  "question": "Which actress plays the lead opposite Allu Arjun in Julayi?",
+  "options": [
+   "Samantha",
+   "Shruti Haasan",
+   "Kajal Aggarwal",
+   "Ileana D'Cruz"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Race Gurram",
+  "question": "Who directed Race Gurram (2014)?",
+  "options": [
+   "Harish Shankar",
+   "Surender Reddy",
+   "Sukumar",
+   "Trivikram Srinivas"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Race Gurram",
+  "question": "Who composed the music for Race Gurram?",
+  "options": [
+   "Devi Sri Prasad",
+   "Thaman S",
+   "Mickey J. Meyer",
+   "Anup Rubens"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "S/O Satyamurthy",
+  "question": "Who plays Allu Arjun's father Satyamurthy in S/O Satyamurthy (2015)?",
+  "options": [
+   "Rao Ramesh",
+   "Prakash Raj",
+   "Nassar",
+   "Jagapathi Babu"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Sarrainodu",
+  "question": "Who directed Sarrainodu (2016)?",
+  "options": [
+   "V. V. Vinayak",
+   "Boyapati Srinu",
+   "Harish Shankar",
+   "Surender Reddy"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Duvvada Jagannadham",
+  "question": "What is DJ's day job in Duvvada Jagannadham (2017)?",
+  "options": [
+   "Lawyer",
+   "Teacher",
+   "Cook",
+   "Priest"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Naa Peru Surya",
+  "question": "Who directed Naa Peru Surya, Naa Illu India (2018)?",
+  "options": [
+   "Sukumar",
+   "Harish Shankar",
+   "Vakkantham Vamsi",
+   "Trivikram Srinivas"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Pushpa 2: The Rule",
+  "question": "Which actor returns as SP Bhanwar Singh Shekhawat in Pushpa 2: The Rule (2024)?",
+  "options": [
+   "Prakash Raj",
+   "Sunil",
+   "Jagapathi Babu",
+   "Fahadh Faasil"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Adhurs",
+  "question": "Who directed Adhurs (2010), where NTR Jr. plays a double role?",
+  "options": [
+   "Boyapati Srinu",
+   "Srinu Vaitla",
+   "Puri Jagannadh",
+   "V. V. Vinayak"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Brindavanam",
+  "question": "Who directed Brindavanam (2010)?",
+  "options": [
+   "Bommarillu Bhaskar",
+   "Koratala Siva",
+   "Vamshi Paidipally",
+   "Srinu Vaitla"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Temper",
+  "question": "What is NTR Jr.'s character name in Temper (2015)?",
+  "options": [
+   "Raghava",
+   "Abhiram",
+   "Narasimha",
+   "Daya"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Temper",
+  "question": "Which actress plays the lead opposite NTR Jr. in Temper?",
+  "options": [
+   "Tamannaah",
+   "Samantha",
+   "Rakul Preet Singh",
+   "Kajal Aggarwal"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Nannaku Prematho",
+  "question": "Who directed Nannaku Prematho (2016)?",
+  "options": [
+   "Trivikram Srinivas",
+   "Puri Jagannadh",
+   "Sukumar",
+   "Koratala Siva"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Nannaku Prematho",
+  "question": "Who plays the villain Krishnamurthy Kautilya in Nannaku Prematho?",
+  "options": [
+   "Prakash Raj",
+   "Rao Ramesh",
+   "Jagapathi Babu",
+   "Sampath Raj"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Janatha Garage",
+  "question": "Which Malayalam superstar co-stars with NTR Jr. in Janatha Garage (2016)?",
+  "options": [
+   "Mohanlal",
+   "Mammootty",
+   "Dulquer Salmaan",
+   "Prithviraj Sukumaran"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Jai Lava Kusa",
+  "question": "How many roles does NTR Jr. play in Jai Lava Kusa (2017)?",
+  "options": [
+   "One",
+   "Two",
+   "Three",
+   "Four"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Aravinda Sametha Veera Raghava",
+  "question": "Which actress stars opposite NTR Jr. in Aravinda Sametha Veera Raghava (2018)?",
+  "options": [
+   "Pooja Hegde",
+   "Kajal Aggarwal",
+   "Samantha",
+   "Rashmika Mandanna"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Devara: Part 1",
+  "question": "Which actress made her Telugu debut opposite NTR Jr. in Devara: Part 1 (2024)?",
+  "options": [
+   "Mrunal Thakur",
+   "Janhvi Kapoor",
+   "Sreeleela",
+   "Kiara Advani"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Orange",
+  "question": "Who directed Orange (2010), starring Ram Charan?",
+  "options": [
+   "Sukumar",
+   "Sekhar Kammula",
+   "Bhaskar",
+   "Vamshi Paidipally"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Racha",
+  "question": "Who directed Racha (2012)?",
+  "options": [
+   "Sampath Nandi",
+   "Vamshi Paidipally",
+   "Boyapati Srinu",
+   "Srinu Vaitla"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Yevadu",
+  "question": "Which star appears in an extended cameo in Ram Charan's Yevadu (2014)?",
+  "options": [
+   "Mahesh Babu",
+   "Allu Arjun",
+   "Nani",
+   "NTR Jr."
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Dhruva",
+  "question": "Who plays the villain Siddharth Abhimanyu in Dhruva (2016)?",
+  "options": [
+   "Arvind Swamy",
+   "Jagapathi Babu",
+   "Rana Daggubati",
+   "Prakash Raj"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Rangasthalam",
+  "question": "What disability does Chitti Babu have in Rangasthalam (2018)?",
+  "options": [
+   "A limp",
+   "Partial hearing loss",
+   "A stammer",
+   "Poor eyesight"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Vinaya Vidheya Rama",
+  "question": "Who directed Vinaya Vidheya Rama (2019)?",
+  "options": [
+   "V. V. Vinayak",
+   "Boyapati Srinu",
+   "Sukumar",
+   "Koratala Siva"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Game Changer",
+  "question": "Who directed Game Changer (2025), starring Ram Charan?",
+  "options": [
+   "Buchi Babu Sana",
+   "Shankar",
+   "Koratala Siva",
+   "Sukumar"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Acharya",
+  "question": "Which star joins Chiranjeevi in Acharya (2022)?",
+  "options": [
+   "Ram Charan",
+   "Pawan Kalyan",
+   "Ravi Teja",
+   "Allu Arjun"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Gabbar Singh",
+  "question": "Gabbar Singh (2012) is a remake of which Hindi film?",
+  "options": [
+   "Singham",
+   "Rowdy Rathore",
+   "Dabangg",
+   "Wanted"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Gabbar Singh",
+  "question": "Who composed the music for Gabbar Singh?",
+  "options": [
+   "Anup Rubens",
+   "Thaman S",
+   "Devi Sri Prasad",
+   "Mani Sharma"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Attarintiki Daredi",
+  "question": "Which actress plays the lead opposite Pawan Kalyan in Attarintiki Daredi (2013)?",
+  "options": [
+   "Ileana D'Cruz",
+   "Shruti Haasan",
+   "Kajal Aggarwal",
+   "Samantha"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Attarintiki Daredi",
+  "question": "Who composed the music for Attarintiki Daredi?",
+  "options": [
+   "Mickey J. Meyer",
+   "Thaman S",
+   "Devi Sri Prasad",
+   "M. M. Keeravani"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Vakeel Saab",
+  "question": "Vakeel Saab (2021) is a remake of which Hindi film?",
+  "options": [
+   "Pink",
+   "Jolly LLB",
+   "Section 375",
+   "Badla"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Bheemla Nayak",
+  "question": "Who plays Daniel Shekar opposite Pawan Kalyan in Bheemla Nayak (2022)?",
+  "options": [
+   "Rana Daggubati",
+   "Sai Dharam Tej",
+   "Sharwanand",
+   "Nithiin"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Bheemla Nayak",
+  "question": "Who composed the music for Bheemla Nayak?",
+  "options": [
+   "M. M. Keeravani",
+   "Anirudh Ravichander",
+   "Devi Sri Prasad",
+   "Thaman S"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Khaidi No. 150",
+  "question": "Khaidi No. 150 (2017) is a remake of which Tamil film?",
+  "options": [
+   "Mersal",
+   "Theri",
+   "Thuppakki",
+   "Kaththi"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Godfather",
+  "question": "Chiranjeevi's Godfather (2022) is a remake of which Malayalam film?",
+  "options": [
+   "Drishyam",
+   "Bheeshma Parvam",
+   "Lucifer",
+   "Premam"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Waltair Veerayya",
+  "question": "Which star shares the screen with Chiranjeevi in Waltair Veerayya (2023)?",
+  "options": [
+   "Ravi Teja",
+   "Venkatesh",
+   "Nagarjuna",
+   "Ram Charan"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Legend",
+  "question": "Who plays the villain in Balakrishna's Legend (2014)?",
+  "options": [
+   "Sonu Sood",
+   "Jagapathi Babu",
+   "Pradeep Rawat",
+   "Prakash Raj"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Gautamiputra Satakarni",
+  "question": "Gautamiputra Satakarni (2017) was which milestone film for Balakrishna?",
+  "options": [
+   "His 100th film",
+   "His 75th film",
+   "His debut film",
+   "His 50th film"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Akhanda",
+  "question": "Balakrishna plays twin brothers in Akhanda (2021). What is Akhanda himself?",
+  "options": [
+   "A king",
+   "A doctor",
+   "An Aghora",
+   "A police officer"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Akhanda",
+  "question": "Who composed the music for Akhanda?",
+  "options": [
+   "Thaman S",
+   "Mani Sharma",
+   "Chirantan Bhatt",
+   "Devi Sri Prasad"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Veera Simha Reddy",
+  "question": "Who directed Veera Simha Reddy (2023)?",
+  "options": [
+   "Boyapati Srinu",
+   "Gopichand Malineni",
+   "Anil Ravipudi",
+   "Bobby Kolli"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Bhagavanth Kesari",
+  "question": "Who directed Bhagavanth Kesari (2023)?",
+  "options": [
+   "Anil Ravipudi",
+   "Gopichand Malineni",
+   "Harish Shankar",
+   "Boyapati Srinu"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Manam",
+  "question": "Manam (2014) was the last film of which legendary actor?",
+  "options": [
+   "Krishna",
+   "N. T. Rama Rao",
+   "Sobhan Babu",
+   "Akkineni Nageswara Rao"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Manam",
+  "question": "Who directed Manam?",
+  "options": [
+   "Sekhar Kammula",
+   "Mohan Krishna Indraganti",
+   "Vikram K. Kumar",
+   "Krish"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Oopiri",
+  "question": "Oopiri (2016), starring Nagarjuna and Karthi, is a remake of which French film?",
+  "options": [
+   "La Haine",
+   "Léon",
+   "The Intouchables",
+   "Amélie"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Soggade Chinni Nayana",
+  "question": "What is the name of Nagarjuna's spirit character in Soggade Chinni Nayana (2016)?",
+  "options": [
+   "Vikramarka",
+   "Ramu",
+   "Chinna",
+   "Bangarraju"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Drushyam",
+  "question": "Venkatesh's Drushyam (2014) is a remake of which Malayalam film?",
+  "options": [
+   "Drishyam",
+   "Lucifer",
+   "Premam",
+   "Bangalore Days"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "F2: Fun and Frustration",
+  "question": "Who co-stars with Venkatesh in F2: Fun and Frustration (2019)?",
+  "options": [
+   "Sai Dharam Tej",
+   "Nani",
+   "Naga Chaitanya",
+   "Varun Tej"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Narappa",
+  "question": "Venkatesh's Narappa (2021) is a remake of which Tamil film?",
+  "options": [
+   "Vada Chennai",
+   "Karnan",
+   "Kaala",
+   "Asuran"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Bhale Bhale Magadivoy",
+  "question": "What is special about Nani's character Lucky in Bhale Bhale Magadivoy (2015)?",
+  "options": [
+   "He is very absent-minded",
+   "He can't speak",
+   "He is blind",
+   "He can see the future"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Shyam Singha Roy",
+  "question": "Who directed Shyam Singha Roy (2021)?",
+  "options": [
+   "Shiva Nirvana",
+   "Rahul Sankrityan",
+   "Vivek Athreya",
+   "Srikanth Odela"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Dasara",
+  "question": "Who directed Nani's Dasara (2023)?",
+  "options": [
+   "Vivek Athreya",
+   "Shouryuv",
+   "Srikanth Odela",
+   "Sujeeth"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Hi Nanna",
+  "question": "Which actress stars opposite Nani in Hi Nanna (2023)?",
+  "options": [
+   "Sai Pallavi",
+   "Nazriya Nazim",
+   "Keerthy Suresh",
+   "Mrunal Thakur"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Saripodhaa Sanivaaram",
+  "question": "On which day does Surya let out his anger in Saripodhaa Sanivaaram (2024)?",
+  "options": [
+   "Friday",
+   "Saturday",
+   "Sunday",
+   "Monday"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Ante Sundaraniki",
+  "question": "Which actress made her Telugu debut opposite Nani in Ante Sundaraniki (2022)?",
+  "options": [
+   "Nazriya Nazim",
+   "Mrunal Thakur",
+   "Krithi Shetty",
+   "Malavika Mohanan"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Pelli Choopulu",
+  "question": "Who directed Pelli Choopulu (2016), starring Vijay Deverakonda?",
+  "options": [
+   "Shiva Nirvana",
+   "Sandeep Reddy Vanga",
+   "Parasuram",
+   "Tharun Bhascker"
+  ],
+  "answer": "D"
+ },
+ {
+  "movie": "Geetha Govindam",
+  "question": "Who directed Geetha Govindam (2018)?",
+  "options": [
+   "Parasuram",
+   "Vamshi Paidipally",
+   "Sekhar Kammula",
+   "Tharun Bhascker"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Geetha Govindam",
+  "question": "Who composed the music for Geetha Govindam?",
+  "options": [
+   "Hesham Abdul Wahab",
+   "Gopi Sundar",
+   "Thaman S",
+   "Devi Sri Prasad"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Liger",
+  "question": "Who directed Vijay Deverakonda's Liger (2022)?",
+  "options": [
+   "Puri Jagannadh",
+   "Sukumar",
+   "Shiva Nirvana",
+   "Parasuram"
+  ],
+  "answer": "A"
+ },
+ {
+  "movie": "Krack",
+  "question": "What is Ravi Teja's profession in Krack (2021)?",
+  "options": [
+   "Journalist",
+   "Police officer",
+   "Army officer",
+   "Lawyer"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Dhamaka",
+  "question": "Which actress plays the lead opposite Ravi Teja in Dhamaka (2022)?",
+  "options": [
+   "Pooja Hegde",
+   "Sreeleela",
+   "Shruti Haasan",
+   "Krithi Shetty"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "iSmart Shankar",
+  "question": "What is implanted in Shankar's brain in iSmart Shankar (2019)?",
+  "options": [
+   "A camera",
+   "A memory chip",
+   "A bomb",
+   "A tracking device"
+  ],
+  "answer": "B"
+ },
+ {
+  "movie": "Leader",
+  "question": "Which actor made his debut in Sekhar Kammula's Leader (2010)?",
+  "options": [
+   "Naga Chaitanya",
+   "Sharwanand",
+   "Rana Daggubati",
+   "Varun Tej"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Ye Maaya Chesave",
+  "question": "Who directed Ye Maaya Chesave (2010)?",
+  "options": [
+   "Vikram K. Kumar",
+   "Bommarillu Bhaskar",
+   "Gautham Vasudev Menon",
+   "Sekhar Kammula"
+  ],
+  "answer": "C"
+ },
+ {
+  "movie": "Maryada Ramanna",
+  "question": "Which actor plays the lead in S. S. Rajamouli's Maryada Ramanna (2010)?",
+  "options": [
+   "Nani",
+   "Sunil",
+   "Ravi Teja",
+   "Allari Naresh"
+  ],
+  "answer": "B"
+ }
+]
