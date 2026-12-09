@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load mc_dashboard %}
+{% block extrahead %}{{ block.super }}
+<script src="{% static 'dashboard/chart.umd.js' %}"></script>
+{% include "dashboard/_styles.html" %}
+{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › Referral dashboard</div>{% endblock %}
+{% block content %}
+<div class="mc-toolbar">
+  {% include "dashboard/_range.html" %}
+  <span class="mc-spacer"></span>
+  <a class="mc-btn" href="{% url 'admin:user_referral_changelist' %}">All referrals</a>
+  <a class="mc-btn" href="{% url 'mc_analytics' %}">📊 Analytics</a>
+</div>
+{% with cards=kpis %}{% include "dashboard/_cards.html" %}{% endwith %}
+
+<div class="mc-grid">
+  <div class="mc-panel"><h2>Invites per day</h2><p class="hint">Invite codes used, and invites paid out (new player qualified), by IST day.</p><div class="chart"><canvas id="cDaily"></canvas></div></div>
+  <div class="mc-panel"><h2>Status</h2><p class="hint">All invites so far.</p><div class="chart"><canvas id="cStatus"></canvas></div></div>
+</div>
+
+<div class="mc-panel" style="margin-top:16px">
+  <h2>Top inviters</h2><p class="hint">Players who brought in the most qualified friends.</p>
+  <table>
+    <thead><tr><th>#</th><th>Player</th><th>Invited</th><th>Rewarded</th><th>Waiting</th><th>Blocked</th><th>Referral coins earned</th><th></th></tr></thead>
+    <tbody>
+    {% for t in top %}
+      <tr>
+        <td>{{ top_page.start_index|add:forloop.counter0 }}</td>
+        <td><a href="{% url 'admin:auth_user_change' t.referrer %}">{{ t.referrer__email|default:t.referrer__first_name }}</a></td>
+        <td>{{ t.invited }}</td><td>{{ t.rewarded }}</td><td>{{ t.pending }}</td><td>{{ t.blocked }}</td><td>{{ t.coins }}</td>
+        <td><a href="{% url 'admin:user_referral_changelist' %}?referrer__id__exact={{ t.referrer }}">See invites</a></td>
+      </tr>
+    {% empty %}<tr><td colspan="8">No invites yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% with page=top_page pages=top_pages param="tp" %}{% include "dashboard/_pager.html" %}{% endwith %}
+</div>
+
+<div class="mc-grid" style="margin-top:16px">
+  <div class="mc-panel">
+    <h2>Latest invites</h2>
+    <table><thead><tr><th>When</th><th>Inviter</th><th>New player</th><th>Status</th></tr></thead><tbody>
+    {% for r in recent %}
+      <tr><td>{{ r.created_at|date:"d M, H:i" }}</td>
+        <td><a href="{% url 'admin:auth_user_change' r.referrer_id %}">{{ r.referrer.email|default:r.referrer }}</a></td>
+        <td><a href="{% url 'admin:auth_user_change' r.referee_id %}">{{ r.referee.email|default:r.referee }}</a></td>
+        <td><a class="mc-pill {{ r.status }}" href="{% url 'admin:user_referral_change' r.pk %}">{{ r.get_status_display }}</a></td></tr>
+    {% empty %}<tr><td colspan="4">No invites yet.</td></tr>{% endfor %}
+    </tbody></table>
+    {% with page=recent_page pages=recent_pages param="rp" %}{% include "dashboard/_pager.html" %}{% endwith %}
+  </div>
+  <div class="mc-panel">
+    <h2>Recently blocked</h2><p class="hint">Check these for abuse (same phone, fake accounts).</p>
+    <table><thead><tr><th>Inviter</th><th>New player</th><th>Reason</th></tr></thead><tbody>
+    {% for r in blocked %}
+      <tr><td><a href="{% url 'admin:auth_user_change' r.referrer_id %}">{{ r.referrer.email|default:r.referrer }}</a></td>
+        <td><a href="{% url 'admin:auth_user_change' r.referee_id %}">{{ r.referee.email|default:r.referee }}</a></td>
+        <td>{{ r.blocked_reason|default:"–" }}</td></tr>
+    {% empty %}<tr><td colspan="3">Nothing blocked.</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{{ charts|json_script:"mc-data" }}
+<script>
+(function () {
+  const d = JSON.parse(document.getElementById("mc-data").textContent);
+  const css = getComputedStyle(document.documentElement);
+  Chart.defaults.color = css.getPropertyValue("--body-fg").trim() || "#333";
+  Chart.defaults.borderColor = css.getPropertyValue("--hairline-color").trim() || "#ddd";
+  Chart.defaults.maintainAspectRatio = false;
+  new Chart(cDaily, { data: { labels: d.labels, datasets: [
+    { type: "bar", label: "Codes used", data: d.joined, backgroundColor: "#F4B942" },
+    { type: "line", label: "Rewarded", data: d.rewarded, borderColor: "#3DA67A", backgroundColor: "#3DA67A", tension: .3 },
+  ] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  new Chart(cStatus, { type: "doughnut", data: { labels: d.status.labels, datasets: [{ data: d.status.values, backgroundColor: ["#F4B942", "#3DA67A", "#D9534F"] }] }, options: { plugins: { legend: { position: "bottom" } } } });
+})();
+</script>
+{% endblock %}

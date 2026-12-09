@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+{% load mc_dashboard %}
+{% block extrahead %}{{ block.super }}{% include "dashboard/_styles.html" %}{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:auth_user_changelist' %}">Users</a> ›
+  <a href="{% url 'admin:auth_user_change' player.pk %}">{{ player.email|default:player.username }}</a> › Adjust coins</div>{% endblock %}
+{% block content %}
+<div class="mc-cards" style="max-width:640px">
+  <div class="mc-card"><div class="l">Current balance</div><div class="v">{{ balance }}</div><div class="s">coins</div></div>
+  <div class="mc-card"><div class="l">Player</div><div class="v" style="font-size:16px">{{ player.get_full_name|default:player.username }}</div><div class="s">{{ player.email }}</div></div>
+</div>
+
+<form method="post" style="max-width:640px">{% csrf_token %}
+  <fieldset class="module aligned">
+    {% if form.non_field_errors %}<p class="errornote">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+    {% for f in form %}
+      <div class="form-row">
+        {% if f.errors %}<ul class="errorlist">{% for e in f.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        <div>{% if f.name == "allow_negative" %}{{ f }} {{ f.label_tag }}{% else %}{{ f.label_tag }} {{ f }}{% endif %}
+          {% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}</div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <p class="help">Saved as an <b>Admin adjustment</b> coin transaction, so it shows in the player's history and can't be silently changed later. Admin adjustments don't count towards leaderboards.</p>
+  <div class="submit-row"><input type="submit" class="default" value="Save"> <a href="{% url 'admin:auth_user_change' player.pk %}" class="button cancel-link">Cancel</a></div>
+</form>
+
+<div class="mc-panel" style="max-width:900px;margin-top:20px">
+  <h2>Coin history</h2>
+  <table><thead><tr><th>When</th><th>Amount</th><th>Type</th><th>Title</th><th>Detail</th></tr></thead><tbody>
+  {% for t in history %}
+    <tr><td>{{ t.created_at|date:"d M Y, H:i" }}</td><td>{% if t.amount > 0 %}+{% endif %}{{ t.amount }}</td><td>{{ t.get_kind_display }}</td><td>{{ t.title }}</td><td>{{ t.detail }}</td></tr>
+  {% empty %}<tr><td colspan="5">No coin history yet.</td></tr>{% endfor %}
+  </tbody></table>
+  {% with page=history_page pages=history_pages param="hp" %}{% include "dashboard/_pager.html" %}{% endwith %}
+  <p><a href="{% url 'admin:user_cointransaction_changelist' %}?user__id__exact={{ player.pk }}">See all transactions →</a></p>
+</div>
+{% endblock %}

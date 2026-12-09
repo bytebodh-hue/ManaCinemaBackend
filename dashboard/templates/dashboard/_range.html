@@ -1,0 +1,2 @@
+<span>Last</span>
+{% for r in ranges %}<a class="mc-btn {% if r == days %}on{% endif %}" href="?days={{ r }}">{{ r }} days</a>{% endfor %}

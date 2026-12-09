@@ -1,0 +1,5 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools-items %}
+  {% if original %}<li><a href="{% url 'mc_adjust_coins' original.pk %}">👛 Adjust coins</a></li>{% endif %}
+  {{ block.super }}
+{% endblock %}

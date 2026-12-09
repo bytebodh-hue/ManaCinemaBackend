@@ -45,6 +45,7 @@ CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 # Application definition
 
 INSTALLED_APPS = [
+    "dashboard",  # admin analytics/referral pages; listed first so its admin templates win
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

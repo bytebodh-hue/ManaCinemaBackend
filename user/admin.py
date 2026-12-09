@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.urls import reverse
+from django.utils.html import format_html
 
 from .models import CoinTransaction, Device, DeviceLogin, Profile, Referral, move_coins
 
@@ -8,6 +10,8 @@ User = get_user_model()
 
 
 class ProfileInline(admin.StackedInline):
+    """Coins are read-only here: use "Adjust coins" (top right) so every change is logged."""
+
     model = Profile
     can_delete = False
     fields = ("coins", "last_cleared_level", "referral_code", "phone", "city", "favourite_movie", "google_sub", "avatar_url")
@@ -45,7 +49,8 @@ admin.site.unregister(User)
 @admin.register(User)
 class PlayerAdmin(BaseUserAdmin):
     inlines = (ProfileInline, DeviceLoginInline, CoinTransactionInline)
-    list_display = ("email", "first_name", "coins", "levels", "sign_in", "is_active", "is_superuser", "date_joined")
+    change_form_template = "dashboard/user_change_form.html"  # adds the "Adjust coins" button
+    list_display = ("email", "first_name", "coins", "wallet", "levels", "sign_in", "is_active", "is_superuser", "date_joined")
     list_filter = ("is_active", "is_staff", "is_superuser", "date_joined")
     search_fields = ("username", "email", "first_name")
     ordering = ("-date_joined",)
@@ -56,6 +61,10 @@ class PlayerAdmin(BaseUserAdmin):
     @admin.display(description="Coins", ordering="profile__coins")
     def coins(self, obj):
         return getattr(getattr(obj, "profile", None), "coins", 0)
+
+    @admin.display(description="Wallet")
+    def wallet(self, obj):
+        return format_html('<a href="{}">Adjust coins</a>', reverse("mc_adjust_coins", args=[obj.pk]))
 
     @admin.display(description="Cleared up to level", ordering="profile__last_cleared_level")
     def levels(self, obj):
@@ -79,7 +88,8 @@ class CoinTransactionAdmin(admin.ModelAdmin):
     search_fields = ("user__email", "user__username", "title")
     autocomplete_fields = ("user",)
     fields = ("user", "amount", "kind", "title", "detail")
-    date_hierarchy = "created_at"
+    # No date_hierarchy: it groups by date inside MySQL, which needs MySQL's time zone
+    # tables and crashes without them. The "By created at" filter works everywhere.
 
     def get_readonly_fields(self, request, obj=None):
         return self.fields if obj else ()
@@ -132,6 +142,7 @@ class ReferralAdmin(admin.ModelAdmin):
     list_display = ("referrer", "referee", "code_used", "status", "blocked_reason", "created_at", "rewarded_at")
     list_filter = ("status", "created_at")
     search_fields = ("referrer__email", "referee__email", "code_used")
+    list_select_related = ("referrer", "referee")
     readonly_fields = ("referrer", "referee", "code_used", "created_at", "rewarded_at")
     fields = ("referrer", "referee", "code_used", "status", "blocked_reason", "created_at", "rewarded_at")
 

@@ -6,6 +6,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from challenges import views as challenges
+from dashboard import views as dashboard
 from notifications import views as notifications
 from quiz import views as quiz
 from rewards import views as rewards
@@ -65,6 +66,10 @@ api = [
 ]
 
 urlpatterns = [
+    # Extra admin pages (staff login required), before the admin's own catch-all URLs
+    path("admin/analytics/", admin.site.admin_view(dashboard.analytics), name="mc_analytics"),
+    path("admin/referrals-dashboard/", admin.site.admin_view(dashboard.referrals), name="mc_referrals"),
+    path("admin/players/<int:user_id>/coins/", admin.site.admin_view(dashboard.adjust_coins), name="mc_adjust_coins"),
     path("admin/", admin.site.urls),
     path("api/", include(api)),
 ]

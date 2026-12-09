@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" type="image/png" href="{% static 'dashboard/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'dashboard/admin.css' %}">
+{% endblock %}
+{% block branding %}
+<div id="site-name">
+  <a class="mc-brand" href="{% url 'admin:index' %}">
+    <img src="{% static 'dashboard/logo.png' %}" alt="">
+    <span><b>Mana Cinema</b><small>Admin</small></span>
+  </a>
+</div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block nav-global %}{% endblock %}

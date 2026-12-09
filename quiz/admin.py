@@ -1,4 +1,4 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.db.models import Max
 from django.utils.html import format_html
 
@@ -9,7 +9,11 @@ from .models import LevelAttempt, Question
 class QuestionAdmin(admin.ModelAdmin):
     list_display = ("level", "thumbnail", "movie", "text", "correct_option", "coins", "is_active")
     list_display_links = ("level", "text")
+    # Tick or untick "Is active" right in the list, then press Save at the bottom
+    list_editable = ("is_active",)
+    list_per_page = 200
     list_filter = ("is_active", ("image", admin.EmptyFieldListFilter), "movie")
+    actions = ("make_active", "make_inactive")
     search_fields = ("text", "movie")
     fieldsets = (
         (None, {"fields": ("level", "movie", "text")}),
@@ -19,6 +23,17 @@ class QuestionAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = ("preview",)
+
+    @admin.action(description="Make selected questions active (show in the app)")
+    def make_active(self, request, queryset):
+        n = queryset.filter(is_active=False).update(is_active=True)
+        self.message_user(request, f"{n} question{'s' if n != 1 else ''} made active. Players see them after refreshing.",
+                          messages.SUCCESS)
+
+    @admin.action(description="Make selected questions inactive (hide from the app)")
+    def make_inactive(self, request, queryset):
+        n = queryset.filter(is_active=True).update(is_active=False)
+        self.message_user(request, f"{n} question{'s' if n != 1 else ''} hidden from the app.", messages.WARNING)
 
     @admin.display(description="Image")
     def thumbnail(self, obj):

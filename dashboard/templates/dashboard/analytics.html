@@ -1,0 +1,58 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrahead %}{{ block.super }}
+<script src="{% static 'dashboard/chart.umd.js' %}"></script>
+{% include "dashboard/_styles.html" %}
+{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › Analytics</div>{% endblock %}
+{% block content %}
+<div class="mc-toolbar">
+  {% include "dashboard/_range.html" %}
+  <span class="mc-spacer"></span>
+  <a class="mc-btn" href="{% url 'mc_referrals' %}">🤝 Referral dashboard</a>
+</div>
+{% with cards=kpis %}{% include "dashboard/_cards.html" %}{% endwith %}
+
+<div class="mc-grid">
+  <div class="mc-panel"><h2>Players</h2><p class="hint">New sign-ups and players who played a level or challenge each day (IST).</p><div class="chart"><canvas id="cPlayers"></canvas></div></div>
+  <div class="mc-panel"><h2>Levels cleared</h2><p class="hint">Levels cleared per day, replays not counted twice.</p><div class="chart"><canvas id="cLevels"></canvas></div></div>
+  <div class="mc-panel"><h2>Daily challenge plays</h2><p class="hint">Players who started a daily challenge, by challenge day.</p><div class="chart"><canvas id="cChallenges"></canvas></div></div>
+  <div class="mc-panel"><h2>Coins in and out</h2><p class="hint">Coins given out by source (stacked) vs coins redeemed for gift cards (net of refunds).</p><div class="chart"><canvas id="cCoins"></canvas></div></div>
+  <div class="mc-panel"><h2>How far players get</h2><p class="hint">Players by the last level they cleared (<span id="totLevels"></span> active levels).</p><div class="chart"><canvas id="cFunnel"></canvas></div></div>
+  <div class="mc-panel"><h2>Redemptions &amp; sign-in</h2><p class="hint">Gift card requests by status, and how players sign in.</p>
+    <div style="display:flex;gap:12px"><div class="chart" style="flex:1"><canvas id="cRedeem"></canvas></div><div class="chart" style="flex:1"><canvas id="cSignin"></canvas></div></div></div>
+</div>
+{{ charts|json_script:"mc-data" }}
+<script>
+(function () {
+  const d = JSON.parse(document.getElementById("mc-data").textContent);
+  const css = getComputedStyle(document.documentElement);
+  const fg = css.getPropertyValue("--body-fg").trim() || "#333";
+  const grid = css.getPropertyValue("--hairline-color").trim() || "#ddd";
+  Chart.defaults.color = fg; Chart.defaults.borderColor = grid; Chart.defaults.maintainAspectRatio = false;
+  const C = { blue: "#2F7FB5", gold: "#F4B942", green: "#3DA67A", purple: "#8E5CC9", red: "#D9534F", grey: "#8A99A6" };
+  const ints = { ticks: { precision: 0 }, beginAtZero: true };
+  document.getElementById("totLevels").textContent = d.funnel.totalLevels;
+
+  new Chart(cPlayers, { data: { labels: d.labels, datasets: [
+    { type: "bar", label: "New sign-ups", data: d.signups, backgroundColor: C.gold },
+    { type: "line", label: "Active players", data: d.active, borderColor: C.blue, backgroundColor: C.blue, tension: .3 },
+  ] }, options: { scales: { y: ints } } });
+
+  new Chart(cLevels, { type: "bar", data: { labels: d.labels, datasets: [{ label: "Levels cleared", data: d.cleared, backgroundColor: C.green }] }, options: { scales: { y: ints }, plugins: { legend: { display: false } } } });
+
+  new Chart(cChallenges, { type: "bar", data: { labels: d.labels, datasets: [{ label: "Plays", data: d.challenges, backgroundColor: C.purple }] }, options: { scales: { y: ints }, plugins: { legend: { display: false } } } });
+
+  const earnColors = [C.green, C.gold, C.purple, C.grey];
+  new Chart(cCoins, { data: { labels: d.labels, datasets: [
+    ...Object.entries(d.earned).map(([k, v], i) => ({ type: "bar", label: k, data: v, backgroundColor: earnColors[i % 4], stack: "in" })),
+    { type: "line", label: "Redeemed", data: d.redeemed, borderColor: C.red, backgroundColor: C.red, tension: .3 },
+  ] }, options: { scales: { x: { stacked: true }, y: { stacked: true, ticks: { precision: 0 } } } } });
+
+  new Chart(cFunnel, { type: "bar", data: { labels: d.funnel.labels, datasets: [{ label: "Players", data: d.funnel.values, backgroundColor: C.blue }] }, options: { scales: { y: ints }, plugins: { legend: { display: false } } } });
+
+  new Chart(cRedeem, { type: "doughnut", data: { labels: d.redemptions.labels, datasets: [{ data: d.redemptions.values, backgroundColor: [C.gold, C.green, C.red] }] }, options: { plugins: { legend: { position: "bottom" } } } });
+  new Chart(cSignin, { type: "doughnut", data: { labels: d.signin.labels, datasets: [{ data: d.signin.values, backgroundColor: [C.blue, C.grey] }] }, options: { plugins: { legend: { position: "bottom" } } } });
+})();
+</script>
+{% endblock %}

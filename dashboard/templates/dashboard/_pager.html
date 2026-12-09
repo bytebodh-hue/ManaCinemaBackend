@@ -1,0 +1,8 @@
+{% load mc_dashboard %}{% if page.paginator.num_pages > 1 %}
+<div class="mc-pager">
+  <span class="mc-count">{{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }}</span>
+  {% if page.has_previous %}<a href="{% mc_url param page.previous_page_number %}">‹</a>{% else %}<span class="off">‹</span>{% endif %}
+  {% for n in pages %}{% if n == page.paginator.ELLIPSIS %}<span class="off">…</span>{% elif n == page.number %}<span class="on">{{ n }}</span>{% else %}<a href="{% mc_url param n %}">{{ n }}</a>{% endif %}{% endfor %}
+  {% if page.has_next %}<a href="{% mc_url param page.next_page_number %}">›</a>{% else %}<span class="off">›</span>{% endif %}
+</div>
+{% endif %}

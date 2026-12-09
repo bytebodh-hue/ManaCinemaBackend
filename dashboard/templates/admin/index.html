@@ -1,0 +1,15 @@
+{% extends "admin/index.html" %}
+{% load mc_dashboard %}
+{% block content %}
+  {% include "dashboard/_styles.html" %}
+  {% mc_home_cards as cards %}
+  <div class="mc-wrap">
+    <div class="mc-toolbar">
+      <a class="mc-btn on" href="{% url 'mc_analytics' %}">📊 Analytics &amp; graphs</a>
+      <a class="mc-btn" href="{% url 'mc_referrals' %}">🤝 Referral dashboard</a>
+      <a class="mc-btn" href="{% url 'admin:auth_user_changelist' %}">👛 Players &amp; wallets</a>
+    </div>
+    {% include "dashboard/_cards.html" %}
+  </div>
+  {{ block.super }}
+{% endblock %}

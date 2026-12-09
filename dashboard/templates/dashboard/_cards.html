@@ -1,0 +1,9 @@
+<div class="mc-cards">
+  {% for k in cards %}
+    {% if k.href %}<a class="mc-card" href="{% url 'admin:index' %}{{ k.href }}">{% else %}<div class="mc-card">{% endif %}
+      <div class="l">{{ k.label }}</div>
+      <div class="v">{{ k.value }}</div>
+      {% if k.sub %}<div class="s">{{ k.sub }}</div>{% endif %}
+    {% if k.href %}</a>{% else %}</div>{% endif %}
+  {% endfor %}
+</div>
